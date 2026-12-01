@@ -48,7 +48,7 @@ const TOOLS = [
   },
   {
     name: 'explain_regex',
-    description: 'Explain a regex in plain English using your own AI provider. Requires a Pro license + your API key.',
+    description: 'Explain a regex in plain English using your own AI provider. Requires your own API key.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -62,7 +62,7 @@ const TOOLS = [
   },
   {
     name: 'generate_regex',
-    description: 'Generate a regex from a plain-language description using your own AI provider. Requires a Pro license + your API key.',
+    description: 'Generate a regex from a plain-language description using your own AI provider. Requires your own API key.',
     inputSchema: {
       type: 'object',
       properties: {

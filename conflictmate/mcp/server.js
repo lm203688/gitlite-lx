@@ -43,7 +43,7 @@ const TOOLS = [
   },
   {
     name: 'suggest_resolution',
-    description: 'Ask the user-provided AI to recommend a resolution strategy for a conflict block. Requires a ConflictMate Pro license and your own API key (the key is used directly by the MCP process).',
+    description: 'Ask the user-provided AI to recommend a resolution strategy for a conflict block. Requires your own API key (the key is used directly by the MCP process).',
     inputSchema: {
       type: 'object',
       properties: {
