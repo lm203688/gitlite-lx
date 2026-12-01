@@ -2,7 +2,7 @@
   "name": "flowtasks-lx",
   "displayName": "FlowTasks — Natural Language Task Runner",
   "description": "Describe workflows in plain language, group tasks, execute locally with one click. No cloud, no accounts.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "LxStudio",
   "icon": "icon.png",
   "screenshots": [
@@ -80,7 +80,7 @@
         },
         "flowtasks.buyoutLink": {
           "type": "string",
-          "default": "https://snapmark-t3-checkout.pages.dev/pay?_ptxn=txn_01m8e8ga4a7pe75zxxb12sw2zx",
+          "default": "https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m86a3hy4mr6gn7dn1fx7grv8",
           "description": "Paddle checkout link for FlowTasks Pro ($9 one-time)."
         },
         "flowtasks.maxFreeGroups": {
