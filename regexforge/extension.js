@@ -165,7 +165,11 @@ function playgroundHtml() {
     aiOut.style.display='block'; aiOut.textContent='Generating...';
     vscode.postMessage({ type: 'generate', description: d });
   };
-  $('btnCopy').onclick = () => { if (pat.value) navigator.clipboard.writeText(pat.value); };
+  $('btnCopy').onclick = () => {
+    if (!pat.value) return;
+    vscode.postMessage({ type: 'copy', text: pat.value });
+    $('convertNote').textContent = 'Copying...';
+  };
 
   $('btnPy').onclick = () => vscode.postMessage({ type: 'convert', pattern: pat.value, flavor: 'python' });
   $('btnGo').onclick = () => vscode.postMessage({ type: 'convert', pattern: pat.value, flavor: 'go' });
@@ -191,6 +195,8 @@ function playgroundHtml() {
       }
     } else if (msg.type === 'converted') {
       $('convertNote').textContent = 'to ' + msg.flavor + ': ' + msg.pattern;
+    } else if (msg.type === 'copyResult') {
+      $('convertNote').textContent = msg.ok ? 'Copied regex to clipboard.' : ('Copy failed: ' + (msg.error || 'clipboard unavailable'));
     }
   });
 
@@ -224,6 +230,9 @@ async function openPlayground(context) {
         mode: msg.type === 'explain' ? 'explain' : 'generate',
       });
       panel.webview.postMessage({ type: 'aiResult', ok: res.ok, mode: msg.type, text: res.text, error: res.message || '' });
+    } else if (msg.type === 'copy') {
+      try { await vscode.env.clipboard.writeText(msg.text || ''); panel.webview.postMessage({ type: 'copyResult', ok: true }); }
+      catch (e) { panel.webview.postMessage({ type: 'copyResult', ok: false, error: e && e.message || 'clipboard unavailable' }); }
     }
   });
   panel.onDidDispose(() => { currentPanel = null; });
