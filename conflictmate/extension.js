@@ -316,9 +316,12 @@ async function activate(context) {
     }
   });
 
-  // Keyboard shortcuts call the strategy command with no args; menu clicks pass (uri, block).
-  const take = (strategy) => (uri, block) => {
-    if (uri && block) return applyStrategy(context, treeProvider, uri, block, strategy);
+  // Keyboard shortcuts pass no args; the tree item's own command passes (uri, block);
+  // inline (view/item/context) menu clicks pass the tree element, which carries .uri/.block.
+  const resolveTarget = (el, block) => (el && el.uri && el.block) ? { uri: el.uri, block: el.block } : { uri: el, block };
+  const take = (strategy) => (el, block) => {
+    const t = resolveTarget(el, block);
+    if (t.uri && t.block) return applyStrategy(context, treeProvider, t.uri, t.block, strategy);
     return takeStrategy(context, treeProvider, strategy);
   };
 
@@ -334,8 +337,8 @@ async function activate(context) {
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.takeOurs', take('ours')));
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.takeTheirs', take('theirs')));
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.takeBoth', take('both')));
-  context.subscriptions.push(vscode.commands.registerCommand('conflictmate.aiSuggest', (uri, block) => aiCommand(context, treeProvider, uri, block, 'suggest')));
-  context.subscriptions.push(vscode.commands.registerCommand('conflictmate.explainConflict', (uri, block) => aiCommand(context, treeProvider, uri, block, 'explain')));
+  context.subscriptions.push(vscode.commands.registerCommand('conflictmate.aiSuggest', (el, block) => { const t = resolveTarget(el, block); return aiCommand(context, treeProvider, t.uri, t.block, 'suggest'); }));
+  context.subscriptions.push(vscode.commands.registerCommand('conflictmate.explainConflict', (el, block) => { const t = resolveTarget(el, block); return aiCommand(context, treeProvider, t.uri, t.block, 'explain'); }));
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.upgradeToPro', () => upgradeToPro()));
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.activatePro', () => activatePro(context, treeProvider)));
   context.subscriptions.push(vscode.commands.registerCommand('conflictmate.writeMcpConfig', () => writeMcpConfig(context)));
