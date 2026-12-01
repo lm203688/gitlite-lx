@@ -112,7 +112,7 @@ See [privacy-policy.html](privacy-policy.html) for the full policy.
 
 ## License
 
-Proprietary. See [LICENSE.md](LICENSE.md). Free tier is fully usable; Pro unlocks AI suggestions.
+Source code is MIT-licensed (see [LICENSE.md](LICENSE.md)). Free tier is fully usable; Pro features require a license key.
 
 ## Changelog
 
