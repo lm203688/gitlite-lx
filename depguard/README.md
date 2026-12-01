@@ -24,7 +24,7 @@ DepGuard runs `npm audit` (and in the future `pip-audit`) **locally inside VS Co
 | Color-coded severity display (critical/high/medium/low) | ✅ | ✅ |
 | Click-to-expand CVE detail with advisory links | ✅ | ✅ |
 | Export HTML report | ✅ | ✅ |
-| Export PDF report | ❌ | ✅ |
+| Export PDF report | ❌ | ✅ [Phase 2 - Upcoming] |
 | AI-powered fix explanation (OpenAI / Claude / Gemini) | ❌ | ✅ [Phase 2 - Upcoming] |
 | MCP Server mode (`scan-project`, `show-fix-command`, `export-report`) | ❌ | ✅ [Phase 2 - Upcoming] |
 | Auto-refresh on dependency changes | ❌ | ✅ [Phase 2 - Upcoming] |
@@ -63,7 +63,7 @@ Configure DepGuard in **File > Preferences > Settings** (search "DepGuard"):
 
 | Setting | Description | Default |
 |---|---|---|
-| `depguard.buyoutLink` | Paddle checkout URL for Pro upgrade | *(leave empty until you set one)* |
+| `depguard.buyoutLink` | Paddle checkout URL for Pro upgrade | *(defaults to reusable payment link)* |
 | `depguard.verifyEndpoint` | License verification endpoint | Auto-filled on install |
 | `depguard.aiProvider` | AI provider for Phase 2 (`openai`/`claude`/`gemini`) | `openai` |
 | `depguard.aiApiKey` | Your API key — stored locally only | *empty* |
