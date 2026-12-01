@@ -154,7 +154,7 @@ function registerCommands(context) {
         true
       );
       treeProvider.refresh();
-      vscode.window.showInformationMessage('DepGuard: Pro license active! PDF export and AI fix explanations unlocked.');
+      vscode.window.showInformationMessage('DepGuard: Pro license active!');
     } else {
       vscode.window.showErrorMessage(`DepGuard: ${result.error || 'Invalid license key.'}`);
     }
