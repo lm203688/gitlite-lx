@@ -7,7 +7,7 @@ const regex = require('./lib/regex');
 const ai = require('./lib/ai');
 
 // PLACEHOLDER - replace the price ID before launch (Paddle product for RegexForge Pro $9).
-const DEFAULT_BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_placeholder_regexforge';
+const DEFAULT_BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m8rbjce602516nh2vvpagn8d';
 
 // --- Config / license helpers -------------------------------------------------
 

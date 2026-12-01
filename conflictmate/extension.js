@@ -8,7 +8,7 @@ const conflict = require('./lib/conflict');
 const ai = require('./lib/ai');
 
 // PLACEHOLDER - replace the price ID before launch (Paddle product for ConflictMate Pro $9).
-const DEFAULT_BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_placeholder_conflictmate';
+const DEFAULT_BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m8rbcvtxwhdkk37hnczp9rwh';
 
 // ── Config / license helpers ──────────────────────────────────────────────────
 
