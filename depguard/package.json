@@ -74,7 +74,7 @@
         },
         "depguard.buyoutLink": {
           "type": "string",
-          "default": "",
+          "default": "https://snapmark-t3-checkout.pages.dev/pay?_ptxn=txn_01m8e8nv6cwan46f6ddet6sd8s",
           "description": "Paddle checkout link for DepGuard Pro ($9 one-time)."
         },
         "depguard.aiProvider": {
