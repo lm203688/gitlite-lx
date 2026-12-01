@@ -2,7 +2,7 @@
   "name": "depguard-lx",
   "displayName": "DepGuard — Local Dependency Security Scanner",
   "description": "Scan npm/pip dependencies for vulnerabilities locally. Zero uploads. Color-coded severity panel. AI fix explanations (Pro).",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "LxStudio",
   "icon": "icon.png",
   "screenshots": [
@@ -74,7 +74,7 @@
         },
         "depguard.buyoutLink": {
           "type": "string",
-          "default": "https://snapmark-t3-checkout.pages.dev/pay?_ptxn=txn_01m8e8nv6cwan46f6ddet6sd8s",
+          "default": "https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m86a47py28q37q0gdk1m31g2",
           "description": "Paddle checkout link for DepGuard Pro ($9 one-time)."
         },
         "depguard.aiProvider": {
