@@ -1,5 +1,0 @@
-node_modules/
-*.vsix
-.vscode/
-materials/
-gen_screenshots.py
