@@ -5,6 +5,13 @@
   "version": "1.0.3",
   "publisher": "LxStudio",
   "icon": "icon.png",
+  "screenshots": [
+    { "path": "./materials/screenshot-search.png",     "markDownName": "Search Snippets.md" },
+    { "path": "./materials/screenshot-tree.png",       "markDownName": "Snippet Tree.md" },
+    { "path": "./materials/screenshot-editor.png",     "markDownName": "Snippet Editor.md" },
+    { "path": "./materials/screenshot-insert.png",     "markDownName": "Insert into File.md" },
+    { "path": "./materials/screenshot-before-after.png", "markDownName": "Before and After.md" }
+  ],
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
     "type": "git",
