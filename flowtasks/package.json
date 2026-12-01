@@ -80,8 +80,8 @@
         },
         "flowtasks.buyoutLink": {
           "type": "string",
-          "default": "",
-          "description": "Paddle checkout link for FlowTasks Pro ($9 one-time). Leave empty to skip."
+          "default": "https://snapmark-t3-checkout.pages.dev/pay?_ptxn=txn_01m8e8ga4a7pe75zxxb12sw2zx",
+          "description": "Paddle checkout link for FlowTasks Pro ($9 one-time)."
         },
         "flowtasks.maxFreeGroups": {
           "type": "number",
