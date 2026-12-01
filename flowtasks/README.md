@@ -1,4 +1,4 @@
-﻿# FlowTasks — Natural Language Task Runner for VS Code
+# FlowTasks — Natural Language Task Runner for VS Code
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 [![VS Code Marketplace](https://img.shields.io/badge/Marketplace-LxStudio-blue)](https://marketplace.visualstudio.com/items?itemName=LxStudio.flowtasks-lx)
@@ -70,7 +70,7 @@ Configure FlowTasks in **File > Preferences > Settings** (search "FlowTasks"):
 
 | Setting | Description | Default |
 |---|---|---|
-| `flowtasks.buyoutLink` | Paddle checkout URL for Pro upgrade | *(leave empty until you set one)* |
+| `flowtasks.buyoutLink` | Paddle checkout URL for Pro upgrade | *(defaults to reusable payment link)* |
 | `flowtasks.verifyEndpoint` | License verification endpoint | Auto-filled on install |
 | `flowtasks.maxFreeGroups` | Max groups in free tier | 5 |
 | `flowtasks.aiProvider` | AI provider for Phase 2 (`openai`/`claude`/`gemini`) | `openai` |
