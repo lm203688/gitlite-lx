@@ -2,6 +2,12 @@
 
 All notable changes to MDStudio.
 
+## 1.0.1 — 2026-12-07
+
+**Packaging fixes**
+- Ship `assets/screenshots/` in the VSIX and reference them from the README so the marketplace listing shows screenshots.
+- Ship the runtime `node_modules` (Pro deps `docx` / `epub-gen`) so DOCX and EPUB export work straight from the marketplace install.
+
 ## 1.0.0 — 2026-12-06
 
 Initial release.
