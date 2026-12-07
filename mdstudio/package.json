@@ -2,7 +2,7 @@
   "name": "mdstudio-lx",
   "displayName": "MDStudio — Markdown Export Workbench",
   "description": "Export Markdown to PDF, DOCX and EPUB locally in your editor. Offline, no upload. MCP-callable export.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "LxStudio",
   "icon": "icon.png",
   "screenshots": [
