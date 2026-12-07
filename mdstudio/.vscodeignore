@@ -1,0 +1,28 @@
+# MDStudio — vsce packaging exclusions
+#
+# Keep the .vsix lean: dev documents, generators and test scaffolding stay out,
+# @types/* stays out (types only, ~18 MB of the tree).
+
+.vscode/**
+.git/**
+.github/**
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE.md
+materials/**
+mcp/**
+test/**
+assets/**
+*.map
+*.log
+*.tmp
+icon.png.tmp
+**/__pycache__/**
+**/node_modules/@types/**
+**/node_modules/*/test/**
+**/node_modules/*/tests/**
+**/node_modules/*/docs/**
+**/node_modules/*/.github/**
+**/node_modules/*/example/**
+**/node_modules/*/examples/**

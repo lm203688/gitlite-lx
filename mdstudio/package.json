@@ -1,0 +1,115 @@
+{
+  "name": "mdstudio-lx",
+  "displayName": "MDStudio — Markdown Export Workbench",
+  "description": "Export Markdown to PDF, DOCX and EPUB locally in your editor. Offline, no upload. MCP-callable export.",
+  "version": "1.0.0",
+  "publisher": "LxStudio",
+  "icon": "icon.png",
+  "screenshots": [
+    {
+      "path": "./assets/screenshots/screenshot-01-export-menu.png",
+      "markDownName": "Export Menu.md"
+    },
+    {
+      "path": "./assets/screenshots/screenshot-02-docx-result.png",
+      "markDownName": "DOCX Export.md"
+    },
+    {
+      "path": "./assets/screenshots/screenshot-03-mcp-tools.png",
+      "markDownName": "MCP Tools.md"
+    }
+  ],
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lm203688/mdstudio-lx.git"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other", "Programming Languages"],
+  "keywords": [
+    "markdown",
+    "export",
+    "pdf",
+    "docx",
+    "epub",
+    "markdown pdf",
+    "markdown export",
+    "markdown to word",
+    "mcp server",
+    "offline"
+  ],
+  "activationEvents": [
+    "onCommand:mdstudio.exportPdf",
+    "onCommand:mdstudio.exportDocx",
+    "onCommand:mdstudio.exportEpub",
+    "onCommand:mdstudio.upgradeToPro",
+    "onCommand:mdstudio.activatePro"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "mdstudio.exportPdf",   "title": "MDStudio: Export PDF",      "category": "MDStudio" },
+      { "command": "mdstudio.exportDocx",  "title": "MDStudio: Export DOCX (Pro)", "category": "MDStudio" },
+      { "command": "mdstudio.exportEpub",  "title": "MDStudio: Export EPUB (Pro)", "category": "MDStudio" },
+      { "command": "mdstudio.upgradeToPro","title": "MDStudio: Upgrade to Pro ($9)", "category": "MDStudio" },
+      { "command": "mdstudio.activatePro", "title": "MDStudio: Activate Pro License", "category": "MDStudio" }
+    ],
+    "keybindings": [
+      { "command": "mdstudio.exportPdf",  "key": "ctrl+alt+p", "when": "editorLangId == markdown" },
+      { "command": "mdstudio.exportDocx", "key": "ctrl+alt+d", "when": "editorLangId == markdown" },
+      { "command": "mdstudio.exportEpub", "key": "ctrl+alt+e", "when": "editorLangId == markdown" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "mdstudio.exportPdf",  "when": "editorLangId == markdown", "group": "mdstudio@1" },
+        { "command": "mdstudio.exportDocx", "when": "editorLangId == markdown", "group": "mdstudio@2" },
+        { "command": "mdstudio.exportEpub", "when": "editorLangId == markdown", "group": "mdstudio@3" }
+      ]
+    },
+    "configuration": {
+      "title": "MDStudio",
+      "properties": {
+        "mdstudio.verifyEndpoint": {
+          "type": "string",
+          "default": "https://snapmark-license.463102527.workers.dev/verify",
+          "description": "License verification endpoint."
+        },
+        "mdstudio.buyoutLink": {
+          "type": "string",
+          "default": "https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m95tqtnft5s6wdh0ahhbd6ye",
+          "description": "Paddle checkout link for MDStudio Pro ($9 one-time). PLACEHOLDER priceId until the Paddle product is created."
+        },
+        "mdstudio.outputFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Optional folder for exported files. Empty = same folder as the Markdown file."
+        },
+        "mdstudio.docxFilenameFont": {
+          "type": "string",
+          "default": "Arial",
+          "description": "Filename font used in DOCX output."
+        },
+        "mdstudio.docxFontCjk": {
+          "type": "string",
+          "default": "Microsoft YaHei",
+          "description": "Font applied to CJK text in DOCX output so Chinese/Japanese/Korean glyphs render correctly."
+        },
+        "mdstudio.pdfHeadless": {
+          "type": "boolean",
+          "default": true,
+          "description": "Try headless Chromium (puppeteer) for PDF. If unavailable, a print-ready HTML file is produced instead. Local only, no upload."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "epub-gen": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2"
+  }
+}

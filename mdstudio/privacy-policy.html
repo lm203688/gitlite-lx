@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDStudio — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+           color: #1f2328; line-height: 1.65; max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 1.8em; border-bottom: 1px solid #d0d7de; padding-bottom: 12px; }
+    h2 { font-size: 1.25em; margin-top: 2em; }
+    code { background: #f2f2f2; padding: 1px 6px; border-radius: 3px; font-size: 0.92em; }
+    a { color: #0969da; }
+    .meta { color: #57606a; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>MDStudio — Privacy Policy</h1>
+  <p class="meta">Last updated: 2026-12-06 · LxStudio</p>
+
+  <h2>Short version</h2>
+  <p>MDStudio runs entirely on your machine. It does not upload, send, sell or store your Markdown documents, and it contains no third-party analytics or advertising.</p>
+
+  <h2>What MDStudio does not collect</h2>
+  <ul>
+    <li>No document content, file names, folder names or metadata leave your machine.</li>
+    <li>No telemetry, crash reporting or usage analytics.</li>
+    <li>No cookies, fingerprinting or third-party trackers.</li>
+  </ul>
+
+  <h2>The one network call</h2>
+  <p>MDStudio makes exactly one network request, and only when you activate a Pro license key: a <code>POST</code> to the LxStudio license service (<code>snapmark-license.463102527.workers.dev/verify</code>). The request body contains only the license key you type. It is used to check that the key is valid and not expired. Nothing else is sent.</p>
+
+  <h2>Where a license key is stored</h2>
+   <p>A Pro license key lives in two places. <strong>On your machine</strong> it is kept in VS Code's local global state (the keys <code>mdstudio_pro</code> and <code>mdstudio_license</code>); it never leaves the extension except as the single verification request above. <strong>On our side</strong> the activation record is stored in a Cloudflare KV key-value store operated by Cloudflare, Inc., alongside the other LxStudio products. The record holds the key, the product tier and an expiry date — no document content and no file name ever reaches it.</p>
+   <p>If you deactivate a license, we mark the stored record as <code>expired</code>. We do not delete the row, so the store keeps a history of which keys were issued and revoked; deletion requests can be sent to <a href="mailto:support@lxstudio.app">support@lxstudio.app</a>.</p>
+   <h2>Your API keys</h2>
+  <p>MDStudio does not ask for an AI provider key. Remote images referenced inside a Markdown document are <strong>never downloaded</strong> — they are replaced with a placeholder in the exported file, so no third-party image host ever sees a request from your machine.</p>
+
+  <h2>Purchase processing</h2>
+  <p>The Pro buyout is processed by <a href="https://paddle.com">Paddle</a>, which acts as merchant of record for the sale. Payment details are entered on Paddle's checkout page; LxStudio never sees or stores your card information. Paddle's own privacy policy applies to the checkout.</p>
+
+  <h2>Children</h2>
+  <p>MDStudio is not directed at children under 13.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:support@lxstudio.app">support@lxstudio.app</a></p>
+</body>
+</html>
