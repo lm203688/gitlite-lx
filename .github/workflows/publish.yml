@@ -132,9 +132,9 @@ jobs:
       - name: Install runtime deps (docx, epub-gen)
         run: npm ci
       - name: Package
-        run: npx --yes @vscode/vsce@latest package --no-dependencies
+        run: npx --yes @vscode/vsce@latest package
       - name: Publish (OIDC trusted publishing)
-        run: npx --yes @vscode/vsce@latest publish --oidc --no-dependencies
+        run: npx --yes @vscode/vsce@latest publish --oidc
 
   probe-b2:
     runs-on: ubuntu-latest
