@@ -1,0 +1,12 @@
+# gitlite-lx (monorepo root extension) — exclude sibling extension dirs and repo tooling
+.github/
+conflictmate/
+demo-repo/
+depguard/
+flowtasks/
+mdstudio/
+regexforge/
+snippetvault/
+capture_window.ps1
+gen_screenshots.py
+.gitignore
