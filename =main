@@ -1,115 +1,37 @@
-{
-  "name": "mdstudio-lx",
-  "displayName": "MDStudio — Markdown Export Workbench",
-  "description": "Export Markdown to PDF, DOCX and EPUB locally in your editor. Offline, no upload. MCP-callable export.",
-  "version": "1.0.1",
-  "publisher": "LxStudio",
-  "icon": "icon.png",
-  "screenshots": [
-    {
-      "path": "./assets/screenshots/screenshot-01-export-menu.png",
-      "markDownName": "Export Menu.md"
-    },
-    {
-      "path": "./assets/screenshots/screenshot-02-docx-result.png",
-      "markDownName": "DOCX Export.md"
-    },
-    {
-      "path": "./assets/screenshots/screenshot-03-mcp-tools.png",
-      "markDownName": "MCP Tools.md"
-    }
-  ],
-  "license": "SEE LICENSE IN LICENSE.md",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/lm203688/mdstudio-lx.git"
-  },
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Other", "Programming Languages"],
-  "keywords": [
-    "markdown",
-    "export",
-    "pdf",
-    "docx",
-    "epub",
-    "markdown pdf",
-    "markdown export",
-    "markdown to word",
-    "mcp server",
-    "offline"
-  ],
-  "activationEvents": [
-    "onCommand:mdstudio.exportPdf",
-    "onCommand:mdstudio.exportDocx",
-    "onCommand:mdstudio.exportEpub",
-    "onCommand:mdstudio.upgradeToPro",
-    "onCommand:mdstudio.activatePro"
-  ],
-  "main": "./extension.js",
-  "contributes": {
-    "commands": [
-      { "command": "mdstudio.exportPdf",   "title": "MDStudio: Export PDF",      "category": "MDStudio" },
-      { "command": "mdstudio.exportDocx",  "title": "MDStudio: Export DOCX (Pro)", "category": "MDStudio" },
-      { "command": "mdstudio.exportEpub",  "title": "MDStudio: Export EPUB (Pro)", "category": "MDStudio" },
-      { "command": "mdstudio.upgradeToPro","title": "MDStudio: Upgrade to Pro ($9)", "category": "MDStudio" },
-      { "command": "mdstudio.activatePro", "title": "MDStudio: Activate Pro License", "category": "MDStudio" }
-    ],
-    "keybindings": [
-      { "command": "mdstudio.exportPdf",  "key": "ctrl+alt+p", "when": "editorLangId == markdown" },
-      { "command": "mdstudio.exportDocx", "key": "ctrl+alt+d", "when": "editorLangId == markdown" },
-      { "command": "mdstudio.exportEpub", "key": "ctrl+alt+e", "when": "editorLangId == markdown" }
-    ],
-    "menus": {
-      "editor/context": [
-        { "command": "mdstudio.exportPdf",  "when": "editorLangId == markdown", "group": "mdstudio@1" },
-        { "command": "mdstudio.exportDocx", "when": "editorLangId == markdown", "group": "mdstudio@2" },
-        { "command": "mdstudio.exportEpub", "when": "editorLangId == markdown", "group": "mdstudio@3" }
-      ]
-    },
-    "configuration": {
-      "title": "MDStudio",
-      "properties": {
-        "mdstudio.verifyEndpoint": {
-          "type": "string",
-          "default": "https://snapmark-license.463102527.workers.dev/verify",
-          "description": "License verification endpoint."
-        },
-        "mdstudio.buyoutLink": {
-          "type": "string",
-          "default": "https://snapmark-t3-checkout.pages.dev/pay?priceId=pri_01m95tqtnft5s6wdh0ahhbd6ye",
-          "description": "Paddle checkout link for MDStudio Pro ($9 one-time). PLACEHOLDER priceId until the Paddle product is created."
-        },
-        "mdstudio.outputFolder": {
-          "type": "string",
-          "default": "",
-          "description": "Optional folder for exported files. Empty = same folder as the Markdown file."
-        },
-        "mdstudio.docxFilenameFont": {
-          "type": "string",
-          "default": "Arial",
-          "description": "Filename font used in DOCX output."
-        },
-        "mdstudio.docxFontCjk": {
-          "type": "string",
-          "default": "Microsoft YaHei",
-          "description": "Font applied to CJK text in DOCX output so Chinese/Japanese/Korean glyphs render correctly."
-        },
-        "mdstudio.pdfHeadless": {
-          "type": "boolean",
-          "default": true,
-          "description": "Try headless Chromium (puppeteer) for PDF. If unavailable, a print-ready HTML file is produced instead. Local only, no upload."
-        }
-      }
-    }
-  },
-  "scripts": {
-    "mcp": "node ./mcp/server.js"
-  },
-  "dependencies": {
-    "docx": "^9.16.2",
-    "epub-gen": "^0.1.0"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.2"
-  }
-}
+# Changelog
+
+All notable changes to MDStudio.
+
+## 1.0.1 — 2026-12-07
+
+**Packaging fixes**
+- Ship `assets/screenshots/` in the VSIX and reference them from the README so the marketplace listing shows screenshots.
+- Ship the runtime `node_modules` (Pro deps `docx` / `epub-gen`) so DOCX and EPUB export work straight from the marketplace install.
+
+## 1.0.0 — 2026-12-06
+
+Initial release.
+
+**Export**
+- Export the active Markdown file to **PDF** (Free), **DOCX** and **EPUB** (Pro) entirely locally, offline, with no upload.
+- Markdown → HTML/DOCX/EPUB pipeline: headings, paragraphs, inline bold/italic/`code`/links, GFM tables, fenced code blocks, bullet + ordered lists, blockquotes, horizontal rules.
+- Local images are embedded (base64 in PDF, buffers in DOCX, copied files in EPUB).
+- Remote (`http`/`https`) images are **never downloaded** — they render as placeholders, and the export notification lists how many were skipped.
+- CJK support: DOCX text uses `Microsoft YaHei` for CJK glyphs; EPUB output is UTF-8.
+
+**Editor integration**
+- Commands `MDStudio: Export PDF / DOCX / EPUB`, right-click context menu, shortcuts `Ctrl+Alt+P / D / E` (Markdown files only).
+- Optional `mdstudio.outputFolder` export destination.
+
+**Pro**
+- One-time $9 buyout through Paddle; license verified over `POST /verify` to the LxStudio license service.
+- Pro buyout uses the real Paddle price (`pri_01m95tqtnft5s6wdh0ahhbd6ye`, $9.00 one-time, built 2026-12-07).
+
+**MCP**
+- `mcp/server.js` exposes `export_markdown` and `list_remote_images` over stdio JSON-RPC 2.0, dependency-free.
+- MCP path carries the same gating as the extension: PDF is free, DOCX and EPUB need a valid Pro key supplied as `MDSTUDIO_LICENSE` (or the tool's `license` argument) and verified against the license service. Without one, DOCX/EPUB are refused with a `LICENSE_REQUIRED` error and PDF still works.
+
+**Limitations (v1.0.0)**
+- Fully automatic PDF needs a local headless Chromium (`puppeteer`); otherwise a print-ready HTML file is produced instead and the UI says so.
+- **EPUB export is slow by design:** assembling chapters, table of contents and embedded images can take up to ~90 seconds on large documents. The progress notification states this and is cancellable.
+- TOC, footnotes and advanced page layout are planned for a later release.
