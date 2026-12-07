@@ -1,7 +1,10 @@
-# MDStudio — vsce packaging exclusions
+# MDStudio 鈥?vsce packaging exclusions
 #
 # Keep the .vsix lean: dev documents, generators and test scaffolding stay out,
 # @types/* stays out (types only, ~18 MB of the tree).
+# assets/** is intentionally NOT excluded so the README screenshots ship in the
+# VSIX and appear on the marketplace page. node_modules/** is also NOT excluded
+# (only @types, tests and docs are pruned) so the Pro deps docx/epub-gen ship.
 
 .vscode/**
 .git/**
@@ -13,7 +16,6 @@
 materials/**
 mcp/**
 test/**
-assets/**
 *.map
 *.log
 *.tmp
