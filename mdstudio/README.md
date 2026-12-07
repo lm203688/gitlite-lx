@@ -35,6 +35,10 @@ The two biggest Markdown exporters in the marketplace (Markdown PDF, ~4.36M inst
 
 From the VS Code Marketplace or OpenVSX: search **MDStudio** (publisher **LxStudio**) and click **Install**.
 
+| Export menu | DOCX result | MCP tools |
+|---|---|---|
+| ![Export menu](assets/screenshots/screenshot-01-export-menu.png) | ![DOCX result](assets/screenshots/screenshot-02-docx-result.png) | ![MCP tools](assets/screenshots/screenshot-03-mcp-tools.png) |
+
 Keyboard shortcuts (Markdown files only):
 
 | Command | Shortcut |
