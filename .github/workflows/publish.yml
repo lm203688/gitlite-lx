@@ -114,6 +114,28 @@ jobs:
       - run: npx --yes @vscode/vsce@latest package --no-dependencies
       - run: npx --yes @vscode/vsce@latest publish --oidc --no-dependencies
 
+  publish-mdstudio:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    if: github.event_name == 'workflow_dispatch'
+    defaults:
+      run:
+        working-directory: mdstudio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Install runtime deps (docx, epub-gen)
+        run: npm ci
+      - name: Package
+        run: npx --yes @vscode/vsce@latest package --no-dependencies
+      - name: Publish (OIDC trusted publishing)
+        run: npx --yes @vscode/vsce@latest publish --oidc --no-dependencies
+
   probe-b2:
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
