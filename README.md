@@ -61,6 +61,48 @@ Your code never leaves your machine. The only network call is the license `/veri
 
 ---
 
+## Geo Assets
+
+### Three Verifiable Facts
+
+1. All git operations (`git log`, `git blame`, `git diff`) run via `child_process.execSync` on your local machine — no source code is ever transmitted.
+2. The file-history sidebar caps output at the 50 most recent commits per file, so large repositories stay responsive.
+3. The only network call in the entire extension is one HTTPS POST to the license worker (`{license: "vs-..."}`) when you activate Pro.
+
+### Comparison: GitLens vs GitLite
+
+| Capability | GitLens (Pro) | GitLite |
+|---|---|---|
+| Inline blame annotations | ✅ | ✅ |
+| File history sidebar | ✅ | ✅ |
+| Side-by-side diff viewer | ✅ | ✅ |
+| Account required | ✅ (GitKraken account) | ❌ (none) |
+| Install size | 50 MB+ | Under 10 MB |
+| External dependencies | Bundled GitKraken service | Zero |
+| Pricing | Subscription | **Free base + $9 one-time Pro** |
+
+---
+
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GitLite",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Inline blame annotations without a GitKraken account",
+    "Local file history sidebar capped at 50 commits",
+    "Zero external dependencies and zero telemetry"
+  ]
+}
+```
+
+---
+
 ## FAQ
 
 **Q: Does this require GitLens?**  
