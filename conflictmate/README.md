@@ -110,6 +110,24 @@ Upgrade: **ConflictMate: Upgrade to Pro ($9)** — opens the Paddle checkout. Th
 
 See [privacy-policy.html](privacy-policy.html) for the full policy.
 
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ConflictMate",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "9", "priceCurrency": "USD" },
+  "featureList": [
+    "Local conflict marker parsing with no file upload",
+    "One-click ours / theirs / both resolution (free)",
+    "MCP server: list_conflicts, read_conflict, suggest_resolution, apply_resolution"
+  ]
+}
+```
+
 ## License
 
 Source code is MIT-licensed (see [LICENSE.md](LICENSE.md)). Free tier is fully usable; Pro features require a license key.
