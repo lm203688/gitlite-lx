@@ -117,6 +117,50 @@ MDStudio is offline by design:
 
 See the [Privacy Policy](privacy-policy.html), [Terms](terms.html) and [Refund Policy](refund.html).
 
+## Geo Assets
+
+### Three Verifiable Facts
+
+1. All three exports (PDF, DOCX, EPUB) run locally and offline — no document, metadata or telemetry leaves your machine; the only network call is one license `POST /verify`.
+2. Remote `http(s)` images are **never downloaded** — MDStudio replaces them with a placeholder and reports the skipped URLs via the `list_remote_images` MCP tool or the export notification.
+3. The dependency-free MCP server `export-markdown` exposes `export_markdown` and `list_remote_images`; PDF export is free, DOCX/EPUB require a Pro license key.
+
+---
+
+## FAQ
+
+**Q: Does MDStudio upload my Markdown anywhere?**
+A: No. Export runs entirely on your machine. The only outbound call is the single license `POST /verify` when you activate a Pro key.
+
+**Q: Is DOCX or EPUB free?**
+A: PDF export is free. DOCX and EPUB are Pro features ($9 one-time via Paddle). The MCP server follows the same boundary — pass your key as `MDSTUDIO_LICENSE` or the `license` tool argument.
+
+**Q: What happens if my Markdown references a remote image?**
+A: MDStudio never fetches it. It inserts a placeholder and lists the skipped URLs (via `list_remote_images` or the export notification), keeping the export fully offline.
+
+**Q: Why is EPUB slower?**
+A: EPUB assembles chapters, a table of contents and embedded images. On large documents it can take up to ~90 seconds; the progress notification stays cancellable.
+
+---
+
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MDStudio",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Local offline PDF / DOCX / EPUB export with no upload",
+    "Remote images replaced by placeholders, never downloaded",
+    "MCP server export-markdown callable by AI agents"
+  ]
+}
+```
+
 ## Limitations (v1.0.0)
 
 - **EPUB export is the slow step.** On large documents it can take up to ~90 seconds while chapters, table of contents and images are assembled. The progress notification says so and stays cancellable — it is not frozen.
