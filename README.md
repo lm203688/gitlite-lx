@@ -77,7 +77,7 @@ Your code never leaves your machine. The only network call is the license `/veri
 | File history sidebar | ✅ | ✅ |
 | Side-by-side diff viewer | ✅ | ✅ |
 | Account required | ✅ (GitKraken account) | ❌ (none) |
-| Install size | 50 MB+ | Under 10 MB |
+| Install size | Larger (bundled services) | **Under 1 MB, zero dependencies** |
 | External dependencies | Bundled GitKraken service | Zero |
 | Pricing | Subscription | **Free base + $9 one-time Pro** |
 
