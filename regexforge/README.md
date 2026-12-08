@@ -93,6 +93,24 @@ Upgrade: **RegexForge: Upgrade to Pro ($9)** — opens the Paddle checkout. Then
 
 See [privacy-policy.html](privacy-policy.html) for the full policy.
 
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RegexForge",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "9", "priceCurrency": "USD" },
+  "featureList": [
+    "Key-free local regex playground with live highlighting",
+    "JS to Python / Go / Rust flavor conversion",
+    "MCP server: test_regex, match_regex, explain_regex, generate_regex"
+  ]
+}
+```
+
 ## License
 
 Source code is MIT-licensed (see [LICENSE.md](LICENSE.md)). Free tier is fully usable; Pro features require a license key.
